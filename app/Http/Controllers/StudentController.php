@@ -3,14 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 
 class StudentController extends Controller
 {
-    public function index()
+    /**
+     * The number of students returned per page.
+     */
+    private const PER_PAGE = 5;
+
+    public function index(): View
     {
-        return view('student.list', ['students' => Student::all()]);
+        return view('student.list');
+    }
+
+    public function data(Request $request): JsonResponse
+    {
+        $search = trim((string) $request->query('search'));
+        $page = max(1, (int) $request->query('page', 1));
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        $total = $query->count();
+
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * self::PER_PAGE)
+            ->take(self::PER_PAGE)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => max(1, (int) ceil($total / self::PER_PAGE)),
+        ]);
     }
 
     public function create()

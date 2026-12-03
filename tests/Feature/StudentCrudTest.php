@@ -18,9 +18,9 @@ class StudentCrudTest extends TestCase
         $this->actingAs(User::factory()->create());
     }
 
-    public function test_student_list_displays_records(): void
+    public function test_student_list_renders_empty_table_for_fetch_api(): void
     {
-        $student = Student::create([
+        Student::create([
             'name' => 'Ada Lovelace',
             'email' => 'ada@example.com',
             'phone' => '1234567890',
@@ -29,9 +29,9 @@ class StudentCrudTest extends TestCase
         $response = $this->get('/students');
 
         $response->assertStatus(200);
-        $response->assertSee('Ada Lovelace');
-        $response->assertSee('ada@example.com');
-        $response->assertSee((string) $student->id);
+        $response->assertSee('id="student-table-body"', false);
+        $response->assertSee('id="student-search"', false);
+        $response->assertDontSee('Ada Lovelace');
     }
 
     public function test_create_form_contains_csrf_token_and_posts_to_students(): void
