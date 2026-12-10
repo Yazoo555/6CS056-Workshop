@@ -1,16 +1,43 @@
 <x-layouts.app title="Student Details">
-    <h1>Student Details</h1>
+    <div class="mx-auto w-full max-w-3xl">
+        <h1 class="mb-4 text-2xl font-bold text-gray-900">Student Details</h1>
 
-    <p><span class="label">ID:</span> {{ $student->id }}</p>
-    <p><span class="label">Name:</span> {{ $student->name }}</p>
-    <p><span class="label">Email:</span> {{ $student->email }}</p>
-    <p><span class="label">Phone:</span> {{ $student->phone }}</p>
-    <p><span class="label">Address:</span> {{ $student->address ?? '—' }}</p>
-    <p><span class="label">Date of Birth:</span> {{ $student->date_of_birth?->format('Y-m-d') ?? '—' }}</p>
-    <p><span class="label">Age:</span> {{ $student->age ?? '—' }}</p>
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div>
+                    <p class="text-sm text-gray-500">ID</p>
+                    <p class="font-medium text-gray-900">{{ $student->id }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Name</p>
+                    <p class="font-medium text-gray-900">{{ $student->name }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Email</p>
+                    <p class="font-medium text-gray-900">{{ $student->email }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Phone</p>
+                    <p class="font-medium text-gray-900">{{ $student->phone }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Address</p>
+                    <p class="font-medium text-gray-900">{{ $student->address ?? '—' }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Date of Birth</p>
+                    <p class="font-medium text-gray-900">{{ $student->date_of_birth?->format('Y-m-d') ?? '—' }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500">Age</p>
+                    <p class="font-medium text-gray-900">{{ $student->age ?? '—' }}</p>
+                </div>
+            </div>
 
-    <br>
-    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
-    <br><br>
-    <a href="{{ route('students.index') }}">Back to Students</a>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a href="{{ route('students.edit', $student) }}" class="cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Edit Student</a>
+                <a href="{{ route('students.index') }}" class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Back to Students</a>
+            </div>
+        </div>
+    </div>
 </x-layouts.app>
